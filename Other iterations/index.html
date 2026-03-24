@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremy Ehly | Modular Grid Iteration</title>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --paper-soft: #f7f5f1;
+      --ink: #13110f;
+      --muted: #68635d;
+      --line: rgba(19, 17, 15, 0.1);
+      --shadow: 0 24px 60px rgba(19, 17, 15, 0.08);
+      --orange: #f26322;
+      --green: #7c9d48;
+      --yellow: #f1cf00;
+      --blue: #4c99d8;
+      --max-width: 1480px;
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 24px clamp(18px, 3vw, 34px) 48px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      box-shadow: 0 16px 40px rgba(19, 17, 15, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), var(--green));
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .control {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .control::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .control:nth-child(2)::before {
+      background: var(--green);
+    }
+
+    .control:hover {
+      transform: translateY(-1px);
+      border-color: rgba(19, 17, 15, 0.2);
+      background: #fff;
+    }
+
+    .intro {
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .intro strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-soft);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .intro-pill::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--yellow);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    details.tile {
+      grid-column: span 3;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    details.tile[open] {
+      border-color: rgba(19, 17, 15, 0.22);
+      box-shadow: 0 28px 72px rgba(19, 17, 15, 0.12);
+    }
+
+    details.tile:hover {
+      transform: translateY(-2px);
+    }
+
+    details.tile summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 18px 20px;
+      min-height: 178px;
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+
+    details.tile summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.tile summary::after {
+      content: "+";
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--paper-soft);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    details.tile[open] summary::after {
+      transform: rotate(45deg);
+      background: #fff;
+    }
+
+    .tile-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-soft);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .tile-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent, var(--orange));
+      flex-shrink: 0;
+    }
+
+    .tile-title {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(1.4rem, 3vw, 2.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+    }
+
+    .tile-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .tile-content {
+      display: grid;
+      gap: 16px;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tile-content p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .tile-actions,
+    .tile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper-soft);
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tile-link::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent, var(--orange));
+      flex-shrink: 0;
+    }
+
+    .tile-link:hover,
+    .tile-link:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(19, 17, 15, 0.2);
+      background: #fff;
+      outline: none;
+    }
+
+    .tile-media {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #ece8e1;
+    }
+
+    .tile-media img,
+    .tile-media video {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .tile-facts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .fact {
+      display: grid;
+      gap: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .fact strong {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .tile.intro-tile {
+      grid-column: span 6;
+      --accent: var(--orange);
+    }
+
+    .tile.headshot-tile {
+      grid-column: span 3;
+      --accent: var(--blue);
+    }
+
+    .tile.docs-tile {
+      grid-column: span 3;
+      --accent: var(--green);
+    }
+
+    .tile.focus-tile {
+      grid-column: span 6;
+      --accent: var(--green);
+    }
+
+    .tile.ai-intro {
+      grid-column: span 6;
+      --accent: var(--green);
+    }
+
+    .tile.student-intro {
+      grid-column: span 6;
+      --accent: var(--yellow);
+    }
+
+    .tile.professional-intro {
+      grid-column: span 6;
+      --accent: var(--orange);
+    }
+
+    .tile.project-tile {
+      grid-column: span 3;
+    }
+
+    .tile.project-wide {
+      grid-column: span 6;
+    }
+
+    .headshot-frame {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--paper-soft);
+    }
+
+    .headshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
+    }
+
+    @media (max-width: 1180px) {
+      .tile.intro-tile,
+      .tile.focus-tile,
+      .tile.ai-intro,
+      .tile.student-intro,
+      .tile.professional-intro,
+      .tile.project-wide {
+        grid-column: span 8;
+      }
+
+      .tile.headshot-tile,
+      .tile.docs-tile,
+      .tile.project-tile {
+        grid-column: span 4;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .masthead {
+        position: static;
+      }
+
+      .tile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      details.tile,
+      .tile.intro-tile,
+      .tile.headshot-tile,
+      .tile.docs-tile,
+      .tile.focus-tile,
+      .tile.ai-intro,
+      .tile.student-intro,
+      .tile.professional-intro,
+      .tile.project-tile,
+      .tile.project-wide {
+        grid-column: 1 / -1;
+      }
+
+      details.tile summary {
+        min-height: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Jeremy Ehly | Modular Grid Iteration</span>
+      </div>
+      <div class="toolbar">
+        <button class="control" type="button" id="expand-all">Expand All</button>
+        <button class="control" type="button" id="collapse-all">Collapse All</button>
+      </div>
+    </header>
+
+    <div class="intro">
+      <span class="intro-pill">Alternative Layout Study</span>
+      <span>Everything below is organized as a modular tile.</span>
+      <strong>Click any tile to expand it.</strong>
+    </div>
+
+    <main class="tile-grid" id="tile-grid"></main>
+  </div>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const staticTiles = [
+      {
+        type: "content",
+        className: "intro-tile",
+        accent: "#f26322",
+        kicker: "Overview",
+        title: "Jeremy Ehly",
+        meta: "Architecture And Design Professor At CU Boulder",
+        summary: "Architecture and design professor at CU Boulder creating rigorous teaching and architectural projects that move from the fantastic to the pragmatic.",
+        body: [
+          "Jeremy Ehly is a CU Boulder design professor and licensed architect whose teaching spans theory, design-build, digital representation, AI, and professional practice.",
+          "Across ENVD, he asks students to unite rigorous thinking with meaningful doing: to research deeply, design responsibly, communicate with clarity, and understand the broader implications of what they make."
+        ],
+        links: [
+          { label: "Open Portfolio PDF", href: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf" },
+          { label: "Open CV", href: "../Resume/Jeremy Ehly CV 2026.pdf" }
+        ]
+      },
+      {
+        type: "headshot",
+        className: "headshot-tile",
+        accent: "#4c99d8",
+        kicker: "Portrait",
+        title: "Headshot",
+        meta: "Placed Up Front As An Identity Anchor",
+        summary: "A dedicated portrait tile gives the grid a strong human anchor and adds contrast against the project-based content.",
+        image: "../Headshot/Jeremy Ehly HeadShot.jpeg",
+        alt: "Jeremy Ehly headshot."
+      },
+      {
+        type: "content",
+        className: "docs-tile",
+        accent: "#7c9d48",
+        kicker: "Archive",
+        title: "Documents",
+        meta: "Current CV And Portfolio Archive",
+        summary: "Primary reference documents from the workspace.",
+        links: [
+          { label: "Curriculum Vitae", href: "../Resume/Jeremy Ehly CV 2026.pdf" },
+          { label: "Portfolio Archive", href: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf" }
+        ]
+      },
+      {
+        type: "focus",
+        className: "focus-tile",
+        accent: "#7c9d48",
+        kicker: "Studio Focus",
+        title: "AI Literacy, Authorship, And Intentional Design Workflow",
+        meta: "Teaching And Service Themes",
+        summary: "Recent teaching and service statements frame AI as a tool for disciplined creative exploration, not a substitute for judgment, curiosity, or human agency.",
+        facts: [
+          {
+            title: "CU Boulder’s First Generative AI Design Course",
+            copy: "“Lassoing the Robots” asks students to treat AI as a creative collaborator rather than a replacement for human thinking."
+          },
+          {
+            title: "Campus AI Literacy Leadership",
+            copy: "Work with the Boulder Faculty Assembly AI Working Group, AI Literacy Ambassador program, workshops, and student town halls supports more thoughtful AI use across CU Boulder and ENVD."
+          },
+          {
+            title: "Human Creativity First",
+            copy: "The underlying goal is ethical, grounded design practice with empathy, originality, and clear communicative intention."
+          }
+        ]
+      },
+      {
+        type: "content",
+        className: "ai-intro",
+        accent: "#7c9d48",
+        kicker: "Generative AI",
+        title: "Spring 2026 Work In Motion, Atmosphere, And Speculative Visual Storytelling",
+        meta: "Projects/AI",
+        summary: "This section uses the media in Projects/AI. The work extends Jeremy Ehly’s teaching around AI literacy by treating generative tools as part of a broader design workflow for testing authorship, form, narrative, atmosphere, and iteration."
+      },
+      {
+        type: "content",
+        className: "student-intro",
+        accent: "#f1cf00",
+        kicker: "Student Projects",
+        title: "Six Teaching Examples From The Archive",
+        meta: "Teaching Portfolio",
+        summary: "Portfolio-derived teaching examples showing digital craft, visualization, parametric thinking, and speculative landscape work."
+      },
+      {
+        type: "content",
+        className: "professional-intro",
+        accent: "#f26322",
+        kicker: "Professional Projects",
+        title: "Built Work, Competition Work, And Visualization Studies From The Archive",
+        meta: "Professional Archive",
+        summary: "A selection of restaurant work, competition work, and architectural renderings from the portfolio archive."
+      }
+    ];
+
+    const aiProjects = [
+      {
+        title: "Turntable Building",
+        meta: "Generative AI Video",
+        year: "Spring 2026",
+        accent: "#f26322",
+        className: "project-tile",
+        description: "A motion-based architectural study using generative AI to test form, objecthood, and viewpoint through a looping rotating building sequence.",
+        image: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png",
+        video: "../Projects/AI/Turntable Building.mp4",
+        alt: "Turntable Building generative AI video study.",
+        link: "../Projects/AI/Turntable Building.mp4",
+        links: [
+          { label: "Still 01", href: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png" }
+        ]
+      },
+      {
+        title: "Graphic High-Rise Futures",
+        meta: "Generative AI Video",
+        year: "Spring 2026",
+        accent: "#f1cf00",
+        className: "project-wide",
+        description: "A speculative high-rise narrative that blends graphic drawing language, urban context, and cinematic movement into a saturated city scene.",
+        image: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_located_in__e844243a-a603-4e3e-b9d4-b1fbd26c8181_3.png",
+        video: "../Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
+        alt: "Graphic high-rise futures generative AI video.",
+        link: "../Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
+        links: [
+          { label: "Still 02", href: "../Projects/AI/midjourney-editor-1770930199509.png" },
+          { label: "Still 03", href: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_6b9da10f-7ed0-4399-8d59-1dcca81c72e7_2.png" }
+        ]
+      },
+      {
+        title: "Atmosphere + Worldbuilding",
+        meta: "Generative AI Still Studies",
+        year: "Spring 2026",
+        accent: "#7c9d48",
+        className: "project-tile",
+        description: "Image-based explorations of atmosphere, interiors, character, and garment prompting that extend architectural thinking into narrative and material imagination.",
+        image: "../Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
+        alt: "AI outpainted cabin scene in a mountain landscape.",
+        link: "../Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
+        links: [
+          { label: "Forest Prompt", href: "../Projects/AI/Change background to a forest scene and add in an elf like person wearing elf like futuristic clothing lying in the chair with a serene expression on their face.png" },
+          { label: "Garment 01", href: "../Projects/AI/jeremyehly_76707_httpss.mj.runmgLULOIS2vo_httpss.mj.run1UPv5x_97b01203-6e98-4e17-aaee-73477938b42b_0.png" },
+          { label: "Garment 02", href: "../Projects/AI/jeremyehly_76707_Subject__full_length_high_fashion_garment_co_4d31a4e9-71b7-49d2-96a8-de79f0025ff8_3.png" }
+        ]
+      }
+    ];
+
+    const studentProjects = [
+      {
+        title: "myPod Pavilion",
+        meta: "Digital Design + Fabrication",
+        year: "2011",
+        accent: "#f26322",
+        className: "project-tile",
+        description: "Students develop a minimal pavilion in a sacred site using parametric modeling with Grasshopper, V-Ray, and presentation software.",
+        image: "../generated/student-previews/mypod-pavilion.png",
+        alt: "myPod Pavilion student work preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=56"
+      },
+      {
+        title: "Light Fixture Design + Fabrication",
+        meta: "Digital Design + Fabrication",
+        year: "2011",
+        accent: "#f26322",
+        className: "project-tile",
+        description: "Students create a light fixture from two descriptive words while learning Rhino, laser cutting, and assembly documentation.",
+        image: "../generated/student-previews/light-fixture.png",
+        alt: "Light fixture design and fabrication student project preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=62"
+      },
+      {
+        title: "Rendering + Animation",
+        meta: "Rendering Seminar",
+        year: "2012",
+        accent: "#f1cf00",
+        className: "project-tile",
+        description: "The seminar focused on 3DS Max with V-Ray to produce high quality architectural renderings and a final three-minute animation.",
+        image: "../generated/student-previews/rendering-animation.png",
+        alt: "Rendering and animation student work preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=65"
+      },
+      {
+        title: "Rhino City",
+        meta: "Intro To Rhino",
+        year: "2013",
+        accent: "#7c9d48",
+        className: "project-tile",
+        description: "Students move from 2D cityscapes to 3D modeling and rendering within the first five weeks, prioritizing experimentation over precision.",
+        image: "../generated/student-previews/rhino-city.png",
+        alt: "Rhino City assignment preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=71"
+      },
+      {
+        title: "Re-Create Space",
+        meta: "Intro To Rhino",
+        year: "2011-2015",
+        accent: "#4c99d8",
+        className: "project-tile",
+        description: "Students precisely recreate a familiar room to learn architectural drafting, 3D modeling, and photorealistic rendering.",
+        image: "../generated/student-previews/recreate-space.png",
+        alt: "Re-Create Space student work preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=73"
+      },
+      {
+        title: "Aquaponic Farm",
+        meta: "Landscape Design Studio",
+        year: "2011",
+        accent: "#7c9d48",
+        className: "project-tile",
+        description: "A proposal for a zero-energy aquaponics farm over abandoned gravel pits, creating a self-contained food-producing ecosystem.",
+        image: "../generated/student-previews/aquaponic-farm.png",
+        alt: "Aquaponic farm student project preview from the portfolio PDF.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=79"
+      }
+    ];
+
+    const professionalProjects = [
+      {
+        title: "Blue Island Oyster Bar",
+        meta: "Restaurant Work",
+        year: "2016",
+        accent: "#f26322",
+        className: "project-tile",
+        description: "Photorealistic renderings using actual materials and lighting advanced the design dialogue from digital model toward documentation and construction.",
+        image: "../Projects/Oyster Bar/07 SW Corner to Dining.jpg",
+        alt: "Blue Island Oyster Bar interior rendering.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=13"
+      },
+      {
+        title: "Stranahan's Distillery",
+        meta: "Urban Distillery",
+        year: "2015",
+        accent: "#7c9d48",
+        className: "project-tile",
+        description: "Invited competition to create an urban campus for a local distillery in Denver.",
+        image: "../Projects/Stranahans/03 Renderings/Whiskey-Still_5.jpg",
+        alt: "Stranahan's Distillery nighttime rendering.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=18"
+      },
+      {
+        title: "Souk Market + Residential",
+        meta: "Jeddah, Saudi Arabia",
+        year: "2012",
+        accent: "#f1cf00",
+        className: "project-tile",
+        description: "A culturally informed mixed-use neighborhood for Jeddah combining housing, retail, parking, and shared transit infrastructure.",
+        image: "../Projects/Souk/021.jpg",
+        alt: "Souk market and residential development rendering.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=24"
+      },
+      {
+        title: "BAPE Headquarters",
+        meta: "Tokyo, Japan",
+        year: "2008",
+        accent: "#4c99d8",
+        className: "project-tile",
+        description: "Commission to create a new headquarters for the international clothing line Bathing Ape in Tokyo.",
+        image: "../Projects/BAPE HQ/BAPE HQ Rendering.jpg",
+        alt: "BAPE Headquarters rendering in Tokyo.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=31"
+      },
+      {
+        title: "Bologna Train Station",
+        meta: "MVRDV Competition",
+        year: "2008",
+        accent: "#f26322",
+        className: "project-tile",
+        description: "Invited competition for a new high-speed transportation hub over existing rail lines with housing, offices, and cultural space.",
+        image: "../Projects/Bologna Train Station/Station Night Bird View.jpg",
+        alt: "Bologna Train Station aerial night rendering.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=34"
+      },
+      {
+        title: "Mile High United Way Lobby",
+        meta: "Professional Renderings",
+        year: "2013",
+        accent: "#7c9d48",
+        className: "project-tile",
+        description: "Modeled in SketchUp and rendered in 3ds Max with V-Ray as part of a set of professional visualization studies.",
+        image: "../Projects/Architectural Renderings/MHUW---Interior-Lobby-View-2.jpg",
+        alt: "Mile High United Way lobby rendering.",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=39"
+      }
+    ];
+
+    const tileGrid = document.getElementById("tile-grid");
+
+    function encodePath(path) {
+      const hashIndex = path.indexOf("#");
+      if (hashIndex === -1) return encodeURI(path);
+      return encodeURI(path.slice(0, hashIndex)) + path.slice(hashIndex);
+    }
+
+    function createDetails(className, accent) {
+      const details = document.createElement("details");
+      details.className = `tile ${className || ""}`.trim();
+      details.style.setProperty("--accent", accent || "#f26322");
+      return details;
+    }
+
+    function createSummary(tile) {
+      const summary = document.createElement("summary");
+
+      const kicker = document.createElement("div");
+      kicker.className = "tile-kicker";
+      kicker.textContent = tile.kicker || tile.meta || "Tile";
+
+      const textWrap = document.createElement("div");
+
+      const title = document.createElement("h2");
+      title.className = "tile-title";
+      title.textContent = tile.title;
+
+      const meta = document.createElement("div");
+      meta.className = "tile-meta";
+      meta.textContent = tile.meta || tile.summary || "";
+
+      textWrap.append(title, meta);
+      summary.append(kicker, textWrap);
+      return summary;
+    }
+
+    function createLink(label, href) {
+      const link = document.createElement("a");
+      link.className = "tile-link";
+      link.href = encodePath(href);
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = label;
+      return link;
+    }
+
+    function createContentTile(tile) {
+      const details = createDetails(tile.className, tile.accent);
+      details.appendChild(createSummary(tile));
+
+      const content = document.createElement("div");
+      content.className = "tile-content";
+
+      if (tile.image) {
+        const media = document.createElement("div");
+        media.className = tile.type === "headshot" ? "headshot-frame" : "tile-media";
+
+        const image = document.createElement("img");
+        image.src = encodePath(tile.image);
+        image.alt = tile.alt || tile.title;
+        image.loading = "lazy";
+        image.decoding = "async";
+        media.appendChild(image);
+        content.appendChild(media);
+      }
+
+      if (tile.summary) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = tile.summary;
+        content.appendChild(paragraph);
+      }
+
+      (tile.body || []).forEach((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        content.appendChild(paragraph);
+      });
+
+      if (tile.facts && tile.facts.length) {
+        const facts = document.createElement("div");
+        facts.className = "tile-facts";
+        tile.facts.forEach((fact) => {
+          const item = document.createElement("div");
+          item.className = "fact";
+          const title = document.createElement("strong");
+          title.textContent = fact.title;
+          const copy = document.createElement("span");
+          copy.textContent = fact.copy;
+          item.append(title, copy);
+          facts.appendChild(item);
+        });
+        content.appendChild(facts);
+      }
+
+      if (tile.links && tile.links.length) {
+        const actions = document.createElement("div");
+        actions.className = "tile-actions";
+        tile.links.forEach((item) => actions.appendChild(createLink(item.label, item.href)));
+        content.appendChild(actions);
+      }
+
+      details.appendChild(content);
+      return details;
+    }
+
+    function createProjectTile(project) {
+      const details = createDetails(`project-tile ${project.className || ""}`, project.accent);
+      details.appendChild(createSummary({
+        kicker: project.meta,
+        title: project.title,
+        meta: project.year
+      }));
+
+      const content = document.createElement("div");
+      content.className = "tile-content";
+
+      const media = document.createElement("div");
+      media.className = "tile-media";
+
+      if (project.video) {
+        const video = document.createElement("video");
+        video.src = encodePath(project.video);
+        video.poster = project.image ? encodePath(project.image) : "";
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.autoplay = !reduceMotion;
+        video.controls = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", project.alt);
+        media.appendChild(video);
+      } else {
+        const image = document.createElement("img");
+        image.src = encodePath(project.image);
+        image.alt = project.alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+        media.appendChild(image);
+      }
+
+      const description = document.createElement("p");
+      description.textContent = project.description;
+
+      const links = document.createElement("div");
+      links.className = "tile-links";
+      links.appendChild(createLink(project.video ? "Open Media" : "Open Archive Page", project.link));
+      (project.links || []).forEach((item) => links.appendChild(createLink(item.label, item.href)));
+
+      content.append(media, description, links);
+      details.appendChild(content);
+      return details;
+    }
+
+    function appendTiles(list, creator) {
+      list.forEach((item) => tileGrid.appendChild(creator(item)));
+    }
+
+    appendTiles(staticTiles, createContentTile);
+    appendTiles(aiProjects, createProjectTile);
+    appendTiles(studentProjects, createProjectTile);
+    appendTiles(professionalProjects, createProjectTile);
+
+    const allTiles = Array.from(document.querySelectorAll("details.tile"));
+
+    document.getElementById("expand-all").addEventListener("click", () => {
+      allTiles.forEach((tile) => tile.open = true);
+    });
+
+    document.getElementById("collapse-all").addEventListener("click", () => {
+      allTiles.forEach((tile) => tile.open = false);
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    allTiles.forEach((tile) => {
+      tile.addEventListener("toggle", () => {
+        if (tile.open && !reduceMotion) {
+          tile.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
