@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeremy Ehly | Portfolio</title>
+  <title>Jeremy Ehly | Hot Pink Iteration</title>
   <style>
+    @font-face {
+      font-family: "PrintBold";
+      src: local("PrintBoldOT"), local("Print Bold OT"), url("../Fonts/PrintBoldOT.OTF") format("opentype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
       --paper: #ffffff;
-      --paper-soft: #f7f2ea;
-      --ink: #14120f;
-      --muted: #6d6861;
-      --line: rgba(20, 18, 15, 0.1);
-      --shadow: 0 20px 60px rgba(20, 18, 15, 0.08);
-      --orange: #f26322;
-      --green: #7c9d48;
-      --yellow: #f1cf00;
-      --blue: #4c99d8;
+      --paper-soft: #fff3f8;
+      --ink: #1b1117;
+      --muted: #705766;
+      --line: rgba(27, 17, 23, 0.1);
+      --shadow: 0 20px 60px rgba(27, 17, 23, 0.08);
+      --accent: #ff2f92;
+      --accent-strong: #b52163;
+      --accent-soft: rgba(255, 47, 146, 0.1);
       --max-width: 1300px;
       --radius-xl: 34px;
       --radius-lg: 24px;
@@ -33,9 +40,21 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "PrintBold", "Helvetica Neue", Helvetica, Arial, sans-serif;
       color: var(--ink);
       background: var(--paper);
+    }
+
+    body * {
+      font-family: "PrintBold", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      font-family: "PrintBold", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     a {
@@ -54,55 +73,6 @@
       width: min(100%, var(--max-width));
       margin: 0 auto;
       padding: 20px clamp(18px, 3vw, 36px) 56px;
-    }
-
-    .page::before,
-    .page::after {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.72;
-    }
-
-    .page::before {
-      top: 118px;
-      right: 18px;
-      width: 154px;
-      height: 154px;
-      background:
-        radial-gradient(circle at 14px 14px, rgba(242, 99, 34, 0.85) 0 5px, transparent 6px),
-        radial-gradient(circle at 42px 14px, rgba(124, 157, 72, 0.68) 0 5px, transparent 6px),
-        radial-gradient(circle at 70px 14px, rgba(241, 207, 0, 0.85) 0 5px, transparent 6px),
-        radial-gradient(circle at 98px 14px, rgba(76, 153, 216, 0.72) 0 5px, transparent 6px),
-        radial-gradient(circle at 126px 14px, rgba(242, 99, 34, 0.42) 0 5px, transparent 6px),
-        radial-gradient(circle at 14px 42px, rgba(241, 207, 0, 0.55) 0 5px, transparent 6px),
-        radial-gradient(circle at 42px 42px, rgba(242, 99, 34, 0.62) 0 5px, transparent 6px),
-        radial-gradient(circle at 70px 42px, rgba(124, 157, 72, 0.52) 0 5px, transparent 6px),
-        radial-gradient(circle at 98px 42px, rgba(76, 153, 216, 0.52) 0 5px, transparent 6px),
-        radial-gradient(circle at 126px 42px, rgba(241, 207, 0, 0.62) 0 5px, transparent 6px),
-        radial-gradient(circle at 14px 70px, rgba(76, 153, 216, 0.42) 0 5px, transparent 6px),
-        radial-gradient(circle at 42px 70px, rgba(124, 157, 72, 0.55) 0 5px, transparent 6px),
-        radial-gradient(circle at 70px 70px, rgba(242, 99, 34, 0.42) 0 5px, transparent 6px),
-        radial-gradient(circle at 98px 70px, rgba(241, 207, 0, 0.62) 0 5px, transparent 6px),
-        radial-gradient(circle at 126px 70px, rgba(124, 157, 72, 0.42) 0 5px, transparent 6px);
-    }
-
-    .page::after {
-      bottom: 90px;
-      left: 8px;
-      width: 118px;
-      height: 118px;
-      background:
-        radial-gradient(circle at 14px 14px, rgba(241, 207, 0, 0.7) 0 4px, transparent 5px),
-        radial-gradient(circle at 42px 14px, rgba(242, 99, 34, 0.42) 0 4px, transparent 5px),
-        radial-gradient(circle at 70px 14px, rgba(124, 157, 72, 0.52) 0 4px, transparent 5px),
-        radial-gradient(circle at 14px 42px, rgba(76, 153, 216, 0.46) 0 4px, transparent 5px),
-        radial-gradient(circle at 42px 42px, rgba(124, 157, 72, 0.38) 0 4px, transparent 5px),
-        radial-gradient(circle at 70px 42px, rgba(242, 99, 34, 0.58) 0 4px, transparent 5px),
-        radial-gradient(circle at 14px 70px, rgba(124, 157, 72, 0.48) 0 4px, transparent 5px),
-        radial-gradient(circle at 42px 70px, rgba(241, 207, 0, 0.46) 0 4px, transparent 5px),
-        radial-gradient(circle at 70px 70px, rgba(76, 153, 216, 0.34) 0 4px, transparent 5px);
     }
 
     .topbar,
@@ -144,7 +114,7 @@
       width: 12px;
       height: 12px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--orange), var(--green));
+      background: var(--accent);
       flex-shrink: 0;
     }
 
@@ -187,7 +157,7 @@
 
     .nav a:hover::before,
     .nav a:focus-visible::before {
-      background: var(--orange);
+      background: var(--accent);
     }
 
     .hero {
@@ -215,41 +185,38 @@
       padding: clamp(28px, 4vw, 46px);
     }
 
-    .hero-copy::before,
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      right: 22px;
-      bottom: 22px;
-      width: 124px;
-      height: 92px;
-      pointer-events: none;
-      opacity: 0.28;
-      background:
-        radial-gradient(circle at 10px 10px, rgba(242, 99, 34, 0.85) 0 4px, transparent 5px),
-        radial-gradient(circle at 38px 10px, rgba(124, 157, 72, 0.72) 0 4px, transparent 5px),
-        radial-gradient(circle at 66px 10px, rgba(241, 207, 0, 0.9) 0 4px, transparent 5px),
-        radial-gradient(circle at 94px 10px, rgba(76, 153, 216, 0.74) 0 4px, transparent 5px),
-        radial-gradient(circle at 10px 38px, rgba(124, 157, 72, 0.44) 0 4px, transparent 5px),
-        radial-gradient(circle at 38px 38px, rgba(241, 207, 0, 0.6) 0 4px, transparent 5px),
-        radial-gradient(circle at 66px 38px, rgba(242, 99, 34, 0.7) 0 4px, transparent 5px),
-        radial-gradient(circle at 94px 38px, rgba(76, 153, 216, 0.44) 0 4px, transparent 5px),
-        radial-gradient(circle at 10px 66px, rgba(241, 207, 0, 0.54) 0 4px, transparent 5px),
-        radial-gradient(circle at 38px 66px, rgba(76, 153, 216, 0.4) 0 4px, transparent 5px),
-        radial-gradient(circle at 66px 66px, rgba(124, 157, 72, 0.68) 0 4px, transparent 5px);
+    .hero-intro {
+      display: block;
     }
 
-    .hero-panel::after {
-      content: "";
-      position: absolute;
-      top: 26px;
-      right: 24px;
-      width: 98px;
-      height: 26px;
-      border: 1px solid rgba(20, 18, 15, 0.08);
-      border-radius: 999px;
+    .hero-text {
+      min-width: 0;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .hero-portrait {
+      justify-self: end;
+      width: min(100%, 220px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
       background: var(--paper-soft);
-      pointer-events: none;
+      overflow: hidden;
+      box-shadow: 0 16px 34px rgba(20, 18, 15, 0.08);
+      aspect-ratio: 4 / 5;
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
     }
 
     .pill {
@@ -271,20 +238,20 @@
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background: var(--orange);
+      background: var(--accent);
       flex-shrink: 0;
     }
 
     .pill-green::before {
-      background: var(--green);
+      background: var(--accent);
     }
 
     .pill-yellow::before {
-      background: var(--yellow);
+      background: var(--accent);
     }
 
     .pill-blue::before {
-      background: var(--blue);
+      background: var(--accent);
     }
 
     .hero h1 {
@@ -348,14 +315,14 @@
     }
 
     .button-primary {
-      background: var(--ink);
+      background: var(--accent-strong);
       border-color: transparent;
       color: #fff;
     }
 
     .button-primary:hover,
     .button-primary:focus-visible {
-      background: #28241f;
+      background: var(--accent);
     }
 
     .hero-notes {
@@ -382,20 +349,8 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--orange);
+      background: var(--accent);
       flex-shrink: 0;
-    }
-
-    .hero-note:nth-child(2)::before {
-      background: var(--green);
-    }
-
-    .hero-note:nth-child(3)::before {
-      background: var(--yellow);
-    }
-
-    .hero-note:nth-child(4)::before {
-      background: var(--blue);
     }
 
     .hero-panel {
@@ -495,7 +450,7 @@
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      background: var(--accent);
     }
 
     .section-copy {
@@ -567,48 +522,49 @@
 
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 18px;
       align-items: stretch;
     }
 
     .project-card {
-      --accent: var(--orange);
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
+      --accent: var(--accent);
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 999px;
       background: #fff;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: var(--shadow);
-      transform: translateY(var(--lift, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transform-style: preserve-3d;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-      will-change: transform;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
     .project-card:hover,
     .project-card:focus-within {
-      --lift: -8px;
       border-color: rgba(20, 18, 15, 0.22);
       box-shadow: 0 24px 78px rgba(20, 18, 15, 0.12);
+    }
+
+    .project-card[open] {
+      border-color: rgba(255, 47, 146, 0.3);
+      box-shadow: 0 24px 78px rgba(20, 18, 15, 0.12);
+    }
+
+    .project-card summary {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      gap: 0;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .project-card summary::-webkit-details-marker {
+      display: none;
     }
 
     .project-media {
       position: relative;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
-      background: #ece8e1;
-    }
-
-    .project-media::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 42%;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.28));
-      pointer-events: none;
+      min-height: 220px;
+      border-radius: 999px 0 0 999px;
+      background: linear-gradient(135deg, #ff9bc8 0%, #ff5ca6 100%);
     }
 
     .project-media img,
@@ -617,6 +573,16 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.55s ease, filter 0.55s ease;
+    }
+
+    .project-card[open] .project-media {
+      transform: translateX(-8px);
+      border-radius: 999px;
+    }
+
+    .project-card[open] .project-body {
+      transform: translateX(8px);
+      border-radius: 999px;
     }
 
     .project-card:hover .project-media img,
@@ -638,7 +604,7 @@
       padding: 8px 12px;
       border: 1px solid rgba(255, 255, 255, 0.42);
       border-radius: 999px;
-      background: rgba(20, 18, 15, 0.5);
+      background: rgba(27, 17, 23, 0.5);
       color: #fff;
       font-size: 0.68rem;
       letter-spacing: 0.18em;
@@ -651,7 +617,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--accent);
+      background: #fff;
       flex-shrink: 0;
     }
 
@@ -660,45 +626,106 @@
       display: flex;
       flex: 1;
       flex-direction: column;
-      gap: 12px;
-      padding: 18px 18px 20px;
+      gap: 14px;
+      justify-content: center;
+      padding: 26px 76px 26px 30px;
+      border-radius: 0 999px 999px 0;
+      background: var(--accent-strong);
+      color: #fff;
+    }
+
+    .project-body::before,
+    .project-card summary::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 22px;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-50%);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .project-card summary::after {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .project-card[open] summary::after {
+      transform: translateY(-50%) rotate(45deg);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .project-body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 18px;
-      width: 52px;
-      height: 6px;
       border-radius: 999px;
-      background: var(--accent);
-      transform: translateY(-50%);
+      background: transparent;
     }
 
     .project-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      flex-wrap: wrap;
       gap: 12px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 0.74rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
+    .project-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
     .project-title {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
       line-height: 1.05;
       letter-spacing: -0.04em;
     }
 
     .project-description {
       margin: 0;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.88);
       font-size: 0.98rem;
       line-height: 1.58;
+    }
+
+    .project-expand {
+      display: grid;
+      gap: 18px;
+      padding: 14px 22px 22px;
+    }
+
+    .project-spill {
+      overflow: hidden;
+      border: 1px solid rgba(255, 47, 146, 0.2);
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 20px 54px rgba(27, 17, 23, 0.08);
+    }
+
+    .project-spill img,
+    .project-spill video {
+      width: 100%;
+      height: auto;
+      max-height: 620px;
+      object-fit: cover;
+      background: #f7f1f5;
     }
 
     .project-extras {
@@ -712,9 +739,10 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 47, 146, 0.18);
       border-radius: 999px;
-      color: var(--muted);
+      color: var(--accent-strong);
+      background: var(--accent-soft);
       font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -743,7 +771,7 @@
       align-items: center;
       gap: 10px;
       width: fit-content;
-      margin-top: auto;
+      margin-top: 6px;
       color: var(--ink);
       font-size: 0.82rem;
       letter-spacing: 0.14em;
@@ -806,8 +834,18 @@
         grid-template-columns: 1fr;
       }
 
-      .project-card {
-        grid-column: span 6;
+      .hero-bottom {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .hero-portrait {
+        justify-self: start;
+        width: min(100%, 260px);
+      }
+
+      .project-card summary {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -830,7 +868,22 @@
       }
 
       .project-card {
-        grid-column: 1 / -1;
+        border-radius: 28px;
+      }
+
+      .project-media {
+        min-height: 200px;
+        border-radius: 28px 28px 0 0;
+      }
+
+      .project-body {
+        padding: 24px 58px 24px 22px;
+        border-radius: 0 0 28px 28px;
+      }
+
+      .project-card[open] .project-media,
+      .project-card[open] .project-body {
+        transform: none;
       }
 
       .hero {
@@ -877,7 +930,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>Jeremy Ehly</span>
+        <span>Jeremy Ehly | Hot Pink Iteration</span>
       </div>
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
@@ -891,19 +944,25 @@
     <main>
       <section class="hero">
         <div class="hero-copy reveal">
-          <div>
-            <div class="pill pill-yellow">CU Boulder | Environmental Design</div>
-            <h1>
-              <span>Jeremy</span>
-              <span>Ehly</span>
-            </h1>
-            <p>
-              Architecture and design professor at <strong>CU Boulder</strong> creating rigorous teaching and architectural projects that move
-              <span class="hero-accent">from the fantastic to the pragmatic.</span>
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="Portfolio/20160815%20Jeremy%20Ehly%20Portfolio%20Final.pdf" target="_blank" rel="noreferrer">Open Portfolio PDF</a>
-              <a class="button" href="Resume/Jeremy%20Ehly%20CV%202026.pdf" target="_blank" rel="noreferrer">Open CV</a>
+          <div class="hero-intro">
+            <div class="hero-text">
+              <div class="pill pill-yellow">CU Boulder | Environmental Design</div>
+              <h1>
+                <span>Jeremy</span>
+                <span>Ehly</span>
+              </h1>
+              <p>
+                Architecture and design professor at <strong>CU Boulder</strong> creating rigorous teaching and architectural projects that move
+                <span class="hero-accent">from the fantastic to the pragmatic.</span>
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="../Portfolio/20160815%20Jeremy%20Ehly%20Portfolio%20Final%20sm.pdf" target="_blank" rel="noreferrer">Open Portfolio PDF</a>
+                <a class="button" href="../Resume/Jeremy%20Ehly%20CV%202026.pdf" target="_blank" rel="noreferrer">Open CV</a>
+              </div>
+            </div>
+
+            <div class="hero-portrait">
+              <img src="../Headshot/Jeremy%20Ehly%20HeadShot.jpeg" alt="Jeremy Ehly headshot." loading="eager" decoding="async">
             </div>
           </div>
 
@@ -972,11 +1031,11 @@
           <aside class="link-card">
             <p>Recent documents in this folder:</p>
             <div class="link-stack">
-              <a class="inline-link" href="Resume/Jeremy%20Ehly%20CV%202026.pdf" target="_blank" rel="noreferrer">
+              <a class="inline-link" href="../Resume/Jeremy%20Ehly%20CV%202026.pdf" target="_blank" rel="noreferrer">
                 <span>Curriculum Vitae</span>
                 <small>PDF</small>
               </a>
-              <a class="inline-link" href="Portfolio/20160815%20Jeremy%20Ehly%20Portfolio%20Final.pdf" target="_blank" rel="noreferrer">
+              <a class="inline-link" href="../Portfolio/20160815%20Jeremy%20Ehly%20Portfolio%20Final%20sm.pdf" target="_blank" rel="noreferrer">
                 <span>Portfolio Archive</span>
                 <small>PDF</small>
               </a>
@@ -994,7 +1053,7 @@
           <div class="section-outline" aria-hidden="true">02</div>
         </div>
 
-        <p class="section-copy">This section uses the media in <code>Projects/AI</code>. The work extends Jeremy Ehly’s teaching around AI literacy by treating generative tools as part of a broader design workflow for testing authorship, form, narrative, atmosphere, and iteration. The local MP4 studies autoplay inline, muted and looped.</p>
+        <p class="section-copy">This section uses the media in <code>Projects/AI</code>. The work extends Jeremy Ehly’s teaching around AI literacy by treating generative tools as part of a broader design workflow for testing authorship, form, narrative, atmosphere, and iteration. Each project opens from a horizontal pill into a larger still or video study.</p>
 
         <div id="ai-grid" class="project-grid" aria-live="polite"></div>
       </section>
@@ -1045,9 +1104,9 @@
         year: "2011",
         accent: "#f26322",
         description: "Students develop a minimal pavilion in a sacred site using parametric modeling with Grasshopper, V-Ray, and presentation software.",
-        image: "generated/student-previews/mypod-pavilion.png",
+        image: "../generated/student-previews/mypod-pavilion.png",
         alt: "myPod Pavilion student work preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=56",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=56",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1057,9 +1116,9 @@
         year: "2011",
         accent: "#f26322",
         description: "Students create a light fixture from two descriptive words while learning Rhino, laser cutting, and assembly documentation.",
-        image: "generated/student-previews/light-fixture.png",
+        image: "../generated/student-previews/light-fixture.png",
         alt: "Light fixture design and fabrication student project preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=62",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=62",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1069,9 +1128,9 @@
         year: "2012",
         accent: "#f1cf00",
         description: "The seminar focused on 3DS Max with V-Ray to produce high quality architectural renderings and a final three-minute animation.",
-        image: "generated/student-previews/rendering-animation.png",
+        image: "../generated/student-previews/rendering-animation.png",
         alt: "Rendering and animation student work preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=65",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=65",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1081,9 +1140,9 @@
         year: "2013",
         accent: "#7c9d48",
         description: "Students move from 2D cityscapes to 3D modeling and rendering within the first five weeks, prioritizing experimentation over precision.",
-        image: "generated/student-previews/rhino-city.png",
+        image: "../generated/student-previews/rhino-city.png",
         alt: "Rhino City assignment preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=71",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=71",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1093,9 +1152,9 @@
         year: "2011-2015",
         accent: "#4c99d8",
         description: "Students precisely recreate a familiar room to learn architectural drafting, 3D modeling, and photorealistic rendering.",
-        image: "generated/student-previews/recreate-space.png",
+        image: "../generated/student-previews/recreate-space.png",
         alt: "Re-Create Space student work preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=73",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=73",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1105,9 +1164,9 @@
         year: "2011",
         accent: "#7c9d48",
         description: "A proposal for a zero-energy aquaponics farm over abandoned gravel pits, creating a self-contained food-producing ecosystem.",
-        image: "generated/student-previews/aquaponic-farm.png",
+        image: "../generated/student-previews/aquaponic-farm.png",
         alt: "Aquaponic farm student project preview from the portfolio PDF.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=79",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=79",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       }
@@ -1120,15 +1179,15 @@
         year: "Spring 2026",
         accent: "#f26322",
         description: "A motion-based architectural study using generative AI to test form, objecthood, and viewpoint through a looping rotating building sequence.",
-        image: "Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png",
-        video: "Projects/AI/Turntable Building.mp4",
+        image: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png",
+        video: "../Projects/AI/Turntable Building.mp4",
         alt: "Turntable Building generative AI video study.",
-        link: "Projects/AI/Turntable Building.mp4",
+        link: "../Projects/AI/Turntable Building.mp4",
         linkLabel: "Open video",
         mediaLabel: "Video",
         extras: [
           {
-            href: "Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png",
+            href: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_359c7f85-7ead-4aa7-83ee-e8df56e984be_0.png",
             label: "Still 01"
           }
         ]
@@ -1139,19 +1198,19 @@
         year: "Spring 2026",
         accent: "#f1cf00",
         description: "A speculative high-rise narrative that blends graphic drawing language, urban context, and cinematic movement into a saturated city scene.",
-        image: "Projects/AI/jeremyehly_76707_Architectural_high_rise_building_located_in__e844243a-a603-4e3e-b9d4-b1fbd26c8181_3.png",
-        video: "Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
+        image: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_located_in__e844243a-a603-4e3e-b9d4-b1fbd26c8181_3.png",
+        video: "../Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
         alt: "Graphic high-rise futures generative AI video.",
-        link: "Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
+        link: "../Projects/AI/social_jeremyehly_76707_Architectural_high_rise_building_graphic_dra_be2b7333-7e32-4b46-a391-0481dd567702_2.mp4",
         linkLabel: "Open video",
         mediaLabel: "Video",
         extras: [
           {
-            href: "Projects/AI/midjourney-editor-1770930199509.png",
+            href: "../Projects/AI/midjourney-editor-1770930199509.png",
             label: "Still 02"
           },
           {
-            href: "Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_6b9da10f-7ed0-4399-8d59-1dcca81c72e7_2.png",
+            href: "../Projects/AI/jeremyehly_76707_Architectural_high_rise_building_graphic_dra_6b9da10f-7ed0-4399-8d59-1dcca81c72e7_2.png",
             label: "Still 03"
           }
         ]
@@ -1162,22 +1221,22 @@
         year: "Spring 2026",
         accent: "#7c9d48",
         description: "Image-based explorations of atmosphere, interiors, character, and garment prompting that extend architectural thinking into narrative and material imagination.",
-        image: "Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
+        image: "../Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
         alt: "AI outpainted cabin scene in a mountain landscape.",
-        link: "Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
+        link: "../Projects/AI/DALL·E 2024-02-06 11.57.26 - Please outpaint to extend the scene and match in perfectly in every way. .png",
         linkLabel: "Open still study",
         mediaLabel: "Still",
         extras: [
           {
-            href: "Projects/AI/Change background to a forest scene and add in an elf like person wearing elf like futuristic clothing lying in the chair with a serene expression on their face.png",
+            href: "../Projects/AI/Change background to a forest scene and add in an elf like person wearing elf like futuristic clothing lying in the chair with a serene expression on their face.png",
             label: "Forest Prompt"
           },
           {
-            href: "Projects/AI/jeremyehly_76707_httpss.mj.runmgLULOIS2vo_httpss.mj.run1UPv5x_97b01203-6e98-4e17-aaee-73477938b42b_0.png",
+            href: "../Projects/AI/jeremyehly_76707_httpss.mj.runmgLULOIS2vo_httpss.mj.run1UPv5x_97b01203-6e98-4e17-aaee-73477938b42b_0.png",
             label: "Garment 01"
           },
           {
-            href: "Projects/AI/jeremyehly_76707_Subject__full_length_high_fashion_garment_co_4d31a4e9-71b7-49d2-96a8-de79f0025ff8_3.png",
+            href: "../Projects/AI/jeremyehly_76707_Subject__full_length_high_fashion_garment_co_4d31a4e9-71b7-49d2-96a8-de79f0025ff8_3.png",
             label: "Garment 02"
           }
         ]
@@ -1191,9 +1250,9 @@
         year: "2016",
         accent: "#f26322",
         description: "Photorealistic renderings using actual materials and lighting advanced the design dialogue from digital model toward documentation and construction.",
-        image: "Projects/Oyster Bar/07 SW Corner to Dining.jpg",
+        image: "../Projects/Oyster Bar/07 SW Corner to Dining.jpg",
         alt: "Blue Island Oyster Bar interior rendering.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=13",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=13",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1203,9 +1262,9 @@
         year: "2015",
         accent: "#7c9d48",
         description: "Invited competition to create an urban campus for a local distillery in Denver.",
-        image: "Projects/Stranahans/03 Renderings/Whiskey-Still_5.jpg",
+        image: "../Projects/Stranahans/03 Renderings/Whiskey-Still_5.jpg",
         alt: "Stranahan's Distillery nighttime rendering.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=18",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=18",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1215,9 +1274,9 @@
         year: "2012",
         accent: "#f1cf00",
         description: "A culturally informed mixed-use neighborhood for Jeddah combining housing, retail, parking, and shared transit infrastructure.",
-        image: "Projects/Souk/021.jpg",
+        image: "../Projects/Souk/021.jpg",
         alt: "Souk market and residential development rendering.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=24",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=24",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1227,9 +1286,9 @@
         year: "2008",
         accent: "#4c99d8",
         description: "Commission to create a new headquarters for the international clothing line Bathing Ape in Tokyo.",
-        image: "Projects/BAPE HQ/BAPE HQ Rendering.jpg",
+        image: "../Projects/BAPE HQ/BAPE HQ Rendering.jpg",
         alt: "BAPE Headquarters rendering in Tokyo.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=31",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=31",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1239,9 +1298,9 @@
         year: "2008",
         accent: "#f26322",
         description: "Invited competition for a new high-speed transportation hub over existing rail lines with housing, offices, and cultural space.",
-        image: "Projects/Bologna Train Station/Station Night Bird View.jpg",
+        image: "../Projects/Bologna Train Station/Station Night Bird View.jpg",
         alt: "Bologna Train Station aerial night rendering.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=34",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=34",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       },
@@ -1251,9 +1310,9 @@
         year: "2013",
         accent: "#7c9d48",
         description: "Modeled in SketchUp and rendered in 3ds Max with V-Ray as part of a set of professional visualization studies.",
-        image: "Projects/Architectural Renderings/MHUW---Interior-Lobby-View-2.jpg",
+        image: "../Projects/Architectural Renderings/MHUW---Interior-Lobby-View-2.jpg",
         alt: "Mile High United Way lobby rendering.",
-        link: "Portfolio/20160815 Jeremy Ehly Portfolio Final.pdf#page=39",
+        link: "../Portfolio/20160815 Jeremy Ehly Portfolio Final sm.pdf#page=39",
         linkLabel: "Open portfolio page",
         mediaLabel: "Archive"
       }
@@ -1271,15 +1330,14 @@
     }
 
     function buildCard(project) {
-      const card = document.createElement("article");
+      const card = document.createElement("details");
       card.className = "project-card reveal";
-      card.style.setProperty("--accent", project.accent);
+      card.style.setProperty("--accent", "var(--accent)");
 
-      const media = document.createElement("a");
+      const summary = document.createElement("summary");
+
+      const media = document.createElement("div");
       media.className = "project-media";
-      media.href = encodePath(project.link);
-      media.target = "_blank";
-      media.rel = "noreferrer";
 
       if (project.video) {
         const video = document.createElement("video");
@@ -1289,7 +1347,7 @@
         video.loop = true;
         video.playsInline = true;
         video.autoplay = !reduceMotion;
-        video.controls = reduceMotion;
+        video.controls = false;
         video.preload = "metadata";
         video.setAttribute("aria-label", project.alt);
         media.appendChild(video);
@@ -1327,6 +1385,35 @@
       description.className = "project-description";
       description.textContent = project.description;
 
+      summary.append(media, body);
+
+      const expand = document.createElement("div");
+      expand.className = "project-expand";
+
+      const spill = document.createElement("div");
+      spill.className = "project-spill";
+
+      if (project.video) {
+        const expandedVideo = document.createElement("video");
+        expandedVideo.src = encodePath(project.video);
+        expandedVideo.poster = project.image ? encodePath(project.image) : "";
+        expandedVideo.muted = true;
+        expandedVideo.loop = true;
+        expandedVideo.playsInline = true;
+        expandedVideo.autoplay = !reduceMotion;
+        expandedVideo.controls = true;
+        expandedVideo.preload = "metadata";
+        expandedVideo.setAttribute("aria-label", project.alt);
+        spill.appendChild(expandedVideo);
+      } else {
+        const expandedImage = document.createElement("img");
+        expandedImage.src = encodePath(project.image);
+        expandedImage.alt = project.alt;
+        expandedImage.loading = "lazy";
+        expandedImage.decoding = "async";
+        spill.appendChild(expandedImage);
+      }
+
       const link = document.createElement("a");
       link.className = "project-link";
       link.href = encodePath(project.link);
@@ -1349,11 +1436,11 @@
           extra.textContent = item.label;
           extras.appendChild(extra);
         });
-        body.appendChild(extras);
+        expand.appendChild(extras);
       }
 
-      body.appendChild(link);
-      card.append(media, body);
+      expand.append(spill, link);
+      card.append(summary, expand);
 
       return card;
     }
@@ -1389,22 +1476,6 @@
       revealElements.forEach((element) => element.classList.add("is-visible"));
     }
 
-    if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
-      document.querySelectorAll(".project-card").forEach((card) => {
-        card.addEventListener("pointermove", (event) => {
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - 0.5;
-          const y = (event.clientY - rect.top) / rect.height - 0.5;
-          card.style.setProperty("--ry", `${(x * 7).toFixed(2)}deg`);
-          card.style.setProperty("--rx", `${(-y * 7).toFixed(2)}deg`);
-        });
-
-        card.addEventListener("pointerleave", () => {
-          card.style.setProperty("--rx", "0deg");
-          card.style.setProperty("--ry", "0deg");
-        });
-      });
-    }
   </script>
 </body>
 </html>
